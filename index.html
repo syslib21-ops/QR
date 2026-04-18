@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>URL → QR 코드</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("rcqr-theme");
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="card">
+        <header class="card-header">
+          <div class="card-header-bar">
+            <div class="theme-group" role="group" aria-label="화면 테마">
+              <button type="button" id="theme-light" class="theme-chip" aria-pressed="true">밝게</button>
+              <button type="button" id="theme-dark" class="theme-chip" aria-pressed="false">어둡게</button>
+            </div>
+          </div>
+          <div class="titles">
+            <h1 class="title">URL → QR 코드</h1>
+            <p class="lead">주소를 넣고 생성하면 스캔용 QR 이미지를 만들 수 있습니다.</p>
+          </div>
+        </header>
+
+        <section class="panel">
+          <label class="field">
+            <span class="label">URL</span>
+            <input
+              id="url"
+              type="url"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="https://example.com/path"
+              spellcheck="false"
+            />
+          </label>
+          <p id="error" class="error" role="alert" hidden></p>
+
+          <div class="actions">
+            <button type="button" id="btn-generate" class="btn primary">QR 만들기</button>
+            <button type="button" id="btn-download" class="btn secondary" disabled>PNG 저장</button>
+          </div>
+        </section>
+
+        <div class="section-rule" role="presentation"></div>
+
+        <section class="preview" aria-live="polite">
+          <p class="preview-label">미리보기</p>
+          <div id="qr-box" class="qr-box">
+            <canvas id="qr" width="256" height="256" hidden></canvas>
+            <p id="placeholder" class="placeholder">여기에 QR 코드가 표시됩니다.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog id="save-dialog" class="dlg">
+      <form class="dlg-form" id="save-dialog-form">
+        <h2 class="dlg-title">PNG 저장</h2>
+        <p class="dlg-note">
+          이 환경에서는 저장 위치를 고르는 시스템 창을 쓸 수 없습니다. 파일 이름을 정한 뒤 저장하면 브라우저 기본 방식으로 내려받습니다. 폴더를 고르려면
+          <strong>Chrome / Edge</strong>에서 이 페이지를 <strong>localhost</strong> 또는 <strong>https</strong>로 연 뒤 다시 시도해 주세요.
+        </p>
+        <label class="field dlg-field">
+          <span class="label">파일 이름</span>
+          <input type="text" id="save-filename" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="dlg-actions">
+          <button type="button" class="btn secondary" id="save-dialog-cancel">취소</button>
+          <button type="submit" class="btn primary">저장</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="vendor/qrcode.bundle.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
